@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stellar X1 - The Future in Your Hand</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* --- CSS Variables for Easy Theming --- */
+      :root {
+        --primary-color: #00d4ff;
+        --background-color: #0c0c1e;
+        --surface-color: #1a1a2e;
+        --text-color: #e0e0e0;
+        --heading-color: #ffffff;
+        --accent-color: #f39c12;
+      }
+
+      /* --- Global Styles & Resets --- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--background-color);
+        color: var(--text-color);
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: var(--heading-color);
+        font-weight: 600;
+      }
+
+      a {
+        color: var(--primary-color);
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      a:hover {
+        color: var(--accent-color);
+      }
+
+      section {
+        padding: 80px 0;
+      }
+
+      /* --- Header & Navigation --- */
+      header {
+        background: rgba(12, 12, 30, 0.8);
+        backdrop-filter: blur(10px);
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        transition: background-color 0.3s ease;
+      }
+
+      header.scrolled {
+        background: rgba(12, 12, 30, 0.95);
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+      }
+
+      .nav-links a {
+        color: var(--text-color);
+        font-weight: 400;
+        position: relative;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--primary-color);
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      /* --- Hero Section --- */
+      #hero {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        height: 100vh;
+        background: linear-gradient(
+            rgba(12, 12, 30, 0.7),
+            rgba(12, 12, 30, 0.7)
+          ),
+          url("https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1887&auto=format&fit=crop")
+            no-repeat center center/cover;
+      }
+
+      .hero-content {
+        max-width: 800px;
+      }
+
+      .hero-content h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero-content p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 28px;
+        background-color: var(--primary-color);
+        color: var(--background-color);
+        font-weight: 600;
+        border-radius: 50px;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        background-color: var(--accent-color);
+      }
+
+      /* --- Features Section --- */
+      #features {
+        background-color: var(--surface-color);
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 50px;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+      }
+
+      .feature-card {
+        background: var(--background-color);
+        padding: 30px;
+        border-radius: 10px;
+        text-align: center;
+        border: 1px solid #333;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 20px rgba(0, 212, 255, 0.2);
+      }
+
+      .feature-icon {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+      }
+
+      /* --- Gallery Section --- */
+      #gallery {
+        text-align: center;
+      }
+
+      #main-image {
+        max-width: 100%;
+        height: auto;
+        border-radius: 15px;
+        border: 5px solid var(--surface-color);
+        margin-bottom: 30px;
+      }
+
+      .thumbnails {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .thumbnail {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 10px;
+        cursor: pointer;
+        border: 3px solid transparent;
+        transition: border-color 0.3s ease, transform 0.3s ease;
+      }
+
+      .thumbnail:hover {
+        transform: scale(1.1);
+      }
+
+      .thumbnail.active {
+        border-color: var(--primary-color);
+      }
+
+      /* --- Footer --- */
+      footer {
+        background-color: var(--surface-color);
+        text-align: center;
+        padding: 30px 0;
+        border-top: 1px solid #333;
+      }
+
+      /* --- Responsive Design --- */
+      @media (max-width: 768px) {
+        .nav-links {
+          gap: 15px;
+          font-size: 0.9rem;
+        }
+
+        .hero-content h1 {
+          font-size: 2.5rem;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+
+        #hero {
+          height: auto;
+          padding: 150px 0 100px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- =================== HEADER =================== -->
+    <header id="main-header">
+      <nav class="container">
+        <a href="#" class="logo">Stellar</a>
+        <ul class="nav-links">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- =================== HERO SECTION =================== -->
+      <section id="hero">
+        <div class="hero-content">
+          <h1>Introducing the Stellar X1</h1>
+          <p>
+            The future in your hand. Experience unparalleled performance, a
+            revolutionary camera, and a design that feels out of this world.
+          </p>
+          <a href="#features" class="btn">Discover More</a>
+        </div>
+      </section>
+
+      <!-- =================== FEATURES SECTION =================== -->
+      <section id="features">
+        <div class="container">
+          <h2 class="section-title">Next-Generation Features</h2>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">🚀</div>
+              <h3>A17 Bionic Chip</h3>
+              <p>
+                The fastest chip ever in a smartphone, delivering a massive leap
+                in performance for gaming and photography.
+              </p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">📸</div>
+              <h3>Quantum Lens Camera</h3>
+              <p>
+                Capture stunning photos with our advanced 48MP main camera and
+                revolutionary computational photography.
+              </p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🔋</div>
+              <h3>All-Day Battery Life</h3>
+              <p>
+                Go longer on a single charge with our most efficient battery and
+                power management system yet.
+              </p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">💧</div>
+              <h3>Titanium Design</h3>
+              <p>
+                Beautifully strong and lightweight. The new aerospace-grade
+                titanium frame is both durable and stunning.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================== GALLERY SECTION =================== -->
+      <section id="gallery">
+        <div class="container">
+          <h2 class="section-title">Choose Your Color</h2>
+          <img
+            id="main-image"
+            src="https://placehold.co/600x800/1a1a2e/00d4ff?text=Midnight+Black"
+            alt="Stellar X1 in Midnight Black"
+          />
+          <div class="thumbnails">
+            <img
+              class="thumbnail active"
+              src="https://placehold.co/600x800/1a1a2e/00d4ff?text=Midnight+Black"
+              alt="Midnight Black Thumbnail"
+              data-image-src="https://placehold.co/600x800/1a1a2e/00d4ff?text=Midnight+Black"
+            />
+            <img
+              class="thumbnail"
+              src="https://placehold.co/600x808f8f8/ffffff?text=Starlight+Silver"
+              alt="Starlight Silver Thumbnail"
+              data-image-src="https://placehold.co/600x800/8f8f8f/ffffff?text=Starlight+Silver"
+            />
+            <img
+              class="thumbnail"
+              src="https://placehold.co/600x800/003366/ffffff?text=Cosmic+Blue"
+              alt="Cosmic Blue Thumbnail"
+              data-image-src="https://placehold.co/600x800/003366/ffffff?text=Cosmic+Blue"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =================== FOOTER =================== -->
+    <footer>
+      <div class="container">
+        <p>&copy; 2024 Stellar Mobile. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      // --- Wait for the DOM to be fully loaded ---
+      document.addEventListener("DOMContentLoaded", function () {
+        // --- Smooth Scrolling for Navigation Links ---
+        const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+
+        navLinks.forEach((link) => {
+          link.addEventListener("click", function (e) {
+            e.preventDefault(); // Prevent default anchor jump
+
+            const targetId = this.getAttribute("href");
+            const targetSection = document.querySelector(targetId);
+
+            if (targetSection) {
+              targetSection.scrollIntoView({
+                behavior: "smooth",
+              });
+            }
+          });
+        });
+
+        // --- Interactive Image Gallery ---
+        const mainImage = document.getElementById("main-image");
+        const thumbnails = document.querySelectorAll(".thumbnail");
+
+        thumbnails.forEach((thumb) => {
+          thumb.addEventListener("click", function () {
+            // Remove 'active' class from all thumbnails
+            thumbnails.forEach((t) => t.classList.remove("active"));
+
+            // Add 'active' class to the clicked thumbnail
+            this.classList.add("active");
+
+            // Change the main image src to the clicked thumbnail's data attribute
+            const newImageSrc = this.getAttribute("data-image-src");
+            mainImage.src = newImageSrc;
+          });
+        });
+
+        // --- Header Background on Scroll ---
+        const header = document.getElementById("main-header");
+
+        window.addEventListener("scroll", () => {
+          if (window.scrollY > 50) {
+            header.classList.add("scrolled");
+          } else {
+            header.classList.remove("scrolled");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
